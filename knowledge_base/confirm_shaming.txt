@@ -1,0 +1,6 @@
+Dark Pattern: Confirm Shaming
+Source: CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (simplified)
+Meaning: Using guilt or shame in the wording of a button or message to make the user feel bad about saying no.
+Example: Decline button says 'No thanks, I don't like saving money' or 'I prefer to stay unhealthy'.
+Not this pattern: A neutral decline button such as 'No thanks' or 'Maybe later'.
+Severity: medium

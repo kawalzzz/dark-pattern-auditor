@@ -1,0 +1,6 @@
+Dark Pattern: Subscription Trap
+Source: CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (simplified)
+Meaning: Making it very easy to join a subscription but hiding, delaying or complicating the way to cancel it, or making free trial terms unclear.
+Example: Sign up takes one tap, but cancelling needs a phone call in office hours. A free trial that silently starts charging with no clear reminder.
+Not this pattern: A subscription with a clear cancel button, clear renewal date and a reminder before charging.
+Severity: high

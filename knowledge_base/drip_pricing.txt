@@ -1,0 +1,6 @@
+Dark Pattern: Drip Pricing
+Source: CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (simplified)
+Meaning: Hiding parts of the price until late in the purchase, or showing the full price in pieces, so the final amount is higher than first shown.
+Example: Rs 499 on the product page, then handling fee, platform fee and packaging fee appear only on the final payment screen.
+Not this pattern: A total price that includes all mandatory charges from the start.
+Severity: high

@@ -1,0 +1,6 @@
+Dark Pattern: Disguised Advertisement
+Source: CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (simplified)
+Meaning: Showing advertisements as if they were normal content, such as news, user reviews or regular search results, so the user does not realise it is an ad.
+Example: A sponsored product looks exactly like a normal result with no 'Ad' label. A paid promotion shown as a genuine customer review.
+Not this pattern: A clearly labelled 'Sponsored' or 'Ad' tag.
+Severity: medium

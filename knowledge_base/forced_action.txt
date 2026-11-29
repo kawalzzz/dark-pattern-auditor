@@ -1,0 +1,6 @@
+Dark Pattern: Forced Action
+Source: CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (simplified)
+Meaning: Forcing the user to do something unrelated, such as buying more, joining another service or sharing personal data, before they can get what they asked for.
+Example: You must install the app and allow access to your contacts just to see a product price.
+Not this pattern: Asking for a delivery address or payment details that are really needed to complete the order.
+Severity: high

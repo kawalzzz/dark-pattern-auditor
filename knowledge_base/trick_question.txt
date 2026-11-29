@@ -1,0 +1,6 @@
+Dark Pattern: Trick Question
+Source: CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (simplified)
+Meaning: Using confusing wording, double negatives or unclear options so that the user picks something they did not intend.
+Example: 'Untick this box if you do not wish to not receive offers.' 'Don't not send me emails.'
+Not this pattern: A simple, clearly worded choice such as 'Send me offers: Yes / No'.
+Severity: medium

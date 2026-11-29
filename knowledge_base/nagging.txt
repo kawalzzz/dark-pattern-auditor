@@ -1,0 +1,6 @@
+Dark Pattern: Nagging
+Source: CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (simplified)
+Meaning: Repeatedly interrupting the user with requests, pop-ups or notifications to push a purchase or data sharing, with no easy way to stop them.
+Example: 'Download our app' or 'Turn on notifications' pop-up appearing every time the page opens. Repeated 'Complete your purchase' prompts.
+Not this pattern: A single reminder that the user can dismiss and that does not return again and again.
+Severity: medium

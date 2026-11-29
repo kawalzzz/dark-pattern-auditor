@@ -1,0 +1,6 @@
+Dark Pattern: Interface Interference
+Source: CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (simplified)
+Meaning: Designing the screen so that some choices are highlighted and others are hidden or hard to notice, steering the user towards one option.
+Example: A large bright 'Accept all' button and a tiny grey 'skip' link. The close button of a pop-up ad is almost invisible.
+Not this pattern: A normal highlighted main button when the other option is still clearly visible and easy to use.
+Severity: medium

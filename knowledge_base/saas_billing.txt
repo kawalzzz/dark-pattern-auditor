@@ -1,0 +1,6 @@
+Dark Pattern: SaaS Billing
+Source: CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (simplified)
+Meaning: Collecting repeated payments for a software or online service in a sneaky way, such as unnoticed auto-renewals, silent price increases or charges that continue after the user thought they had stopped. Use this when the problem is the billing itself; use Subscription Trap when the problem is the difficulty of cancelling.
+Example: A free trial ends and the plan renews at a higher price with no reminder. A silent upgrade to a costlier plan.
+Not this pattern: Clearly announced renewals with notice before the charge.
+Severity: high

@@ -1,0 +1,6 @@
+Dark Pattern: Basket Sneaking
+Source: CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (simplified)
+Meaning: Adding extra items, services, donations or charges to the cart at checkout without the user clearly choosing them, so the total goes up.
+Example: Travel insurance or a 'Rs 5 donation' already added to the order. A paid 'priority delivery' option pre-selected.
+Not this pattern: Optional add-ons shown unticked that the user chooses to add. Taxes and delivery fees that were clearly shown from the start.
+Severity: high

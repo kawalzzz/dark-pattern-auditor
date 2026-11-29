@@ -1,0 +1,6 @@
+Dark Pattern: False Urgency
+Source: CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (simplified)
+Meaning: Falsely showing or hinting that time or stock is running out, so the user buys in a hurry.
+Example: 'Only 2 left!' when stock is plentiful. A countdown timer that restarts every time you reload. 'Sold 50 in the last hour' with no real data.
+Not this pattern: A true stock count, or a sale end date that is real and does not change.
+Severity: medium to high

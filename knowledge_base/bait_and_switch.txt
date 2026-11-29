@@ -1,0 +1,6 @@
+Dark Pattern: Bait and Switch
+Source: CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (simplified)
+Meaning: Advertising one price, product or offer, then giving a different, worse or more expensive one when the user goes ahead.
+Example: An ad shows a phone at Rs 9,999. At checkout the price is Rs 12,499, or the product is 'unavailable' and a costlier model is pushed.
+Not this pattern: A genuine price change caused by something outside the seller's control, clearly explained to the user.
+Severity: high
