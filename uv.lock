@@ -1944,6 +1944,7 @@ dependencies = [
     { name = "langchain-chroma" },
     { name = "langchain-google-genai" },
     { name = "langchain-groq" },
+    { name = "langgraph" },
     { name = "python-dotenv" },
 ]
 
@@ -1954,6 +1955,7 @@ requires-dist = [
     { name = "langchain-chroma", specifier = ">=1.2.0" },
     { name = "langchain-google-genai", specifier = ">=4.5.3" },
     { name = "langchain-groq", specifier = ">=1.2.1" },
+    { name = "langgraph", specifier = ">=1.2.24" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
 ]
 
