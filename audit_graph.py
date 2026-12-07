@@ -107,6 +107,7 @@ def report_node(state):
 
     prompt = f"""Write a short audit summary for an online shopper, in simple words, in 3 to 4 sentences.
 Mention the most serious problem first. Do not use bullet points.
+You only see pasted text, so use careful words like "possible" or "may", and never say that anything is fake or that the store is lying.
 The risk score is {state["risk_score"]} out of 100.
 
 Flagged items:
