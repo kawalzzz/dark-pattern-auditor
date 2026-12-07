@@ -1,5 +1,6 @@
 import sqlite3
 import uuid
+from fastapi.responses import FileResponse
 from datetime import datetime
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
@@ -8,6 +9,10 @@ from audit_graph import audit_app    # your LangGraph workflow from File 1
 
 # Create the web app
 app = FastAPI(title="DarkPattern Auditor")
+
+@app.get("/")
+def home():
+    return FileResponse("static/index.html")
 
 
 # Create the database table when the server starts (same table as Step 6)
