@@ -82,3 +82,35 @@ def audit(request: AuditRequest):
         "summary": result["summary"],
         "results": result["results"],
     }
+
+# The endpoint that gives the charts their numbers
+@app.get("/stats")
+def stats():
+    conn = sqlite3.connect("audits.db")
+    cursor = conn.cursor()
+
+    # 1. Most common dark patterns (top 8)
+    cursor.execute("SELECT pattern_name, COUNT(*) FROM audit_items WHERE is_dark_pattern = 1 GROUP BY pattern_name ORDER BY COUNT(*) DESC LIMIT 8")
+    patterns = [{"name": row[0], "count": row[1]} for row in cursor.fetchall()]
+
+    # 2. Average risk score for each category
+    cursor.execute("SELECT category, ROUND(AVG(risk_score), 1) FROM (SELECT DISTINCT audit_id, category, risk_score FROM audit_items) GROUP BY category ORDER BY AVG(risk_score) DESC")
+    categories = [{"name": row[0], "avg": row[1]} for row in cursor.fetchall()]
+
+    # 3. How many flagged lines for each severity
+    cursor.execute("SELECT severity, COUNT(*) FROM audit_items WHERE is_dark_pattern = 1 GROUP BY severity")
+    severity = {}
+    for row in cursor.fetchall():
+        severity[row[0]] = row[1]
+
+    # 4. Totals
+    cursor.execute("SELECT COUNT(DISTINCT audit_id) FROM audit_items")
+    audits = cursor.fetchone()[0]
+    cursor.execute("SELECT COUNT(*) FROM audit_items")
+    lines = cursor.fetchone()[0]
+    cursor.execute("SELECT COUNT(*) FROM audit_items WHERE is_dark_pattern = 1")
+    traps = cursor.fetchone()[0]
+
+    conn.close()
+
+    return {"patterns": patterns, "categories": categories, "severity": severity, "audits": audits, "lines": lines, "traps": traps}

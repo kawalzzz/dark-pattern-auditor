@@ -63,6 +63,22 @@ select{width:100%;padding:10px 12px;margin-bottom:12px;border-radius:12px;border
 .bdb .t{font-weight:600}
 .empty{font-size:.85rem;color:var(--muted)}
 .foot{margin-top:16px;text-align:center;font-size:.8rem;color:var(--muted)}
+.trends{margin-top:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.kpi{padding:10px 22px;text-align:center}
+.kpi b{display:block;font-size:1.6rem;line-height:1.2}
+.kpi span{font-size:.78rem;color:var(--muted)}
+.charts{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:14px}
+.cbox{padding:16px}
+.cbox h3{font-size:1rem;margin-bottom:10px}
+.br{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;margin:9px 0;font-size:.84rem}
+.tr{height:12px;border-radius:99px;background:rgba(28,43,54,.08);overflow:hidden}
+.tr i{display:block;height:100%;border-radius:99px;transition:width .8s}
+.donut{position:relative;width:140px;height:140px;margin:6px auto 12px;border-radius:50%;background:rgba(28,43,54,.08)}
+.donut::after{content:"";position:absolute;inset:30px;border-radius:50%;background:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.8rem}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--c)}
+@media (max-width:980px){.charts{grid-template-columns:1fr}}
 @media (max-width:980px){.grid,.top,.low{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -132,6 +148,19 @@ select{width:100%;padding:10px 12px;margin-bottom:12px;border-radius:12px;border
       </div>
     </section>
   </div>
+  <section class="panel trends" aria-label="Audit trends">
+    <h2>Audit trends</h2>
+    <div class="kpis">
+      <div class="card kpi"><b id="s1">0</b><span>Audits run</span></div>
+      <div class="card kpi"><b id="s2">0</b><span>Lines checked</span></div>
+      <div class="card kpi"><b id="s3">0</b><span>Traps found</span></div>
+    </div>
+    <div class="charts">
+      <div class="card cbox"><h3>Most common dark patterns</h3><div id="pbars"></div></div>
+      <div class="card cbox"><h3>Average risk by category</h3><div id="cbars"></div></div>
+      <div class="card cbox"><h3>Severity split</h3><div class="donut" id="donut"></div><div class="legend" id="legend"></div></div>
+    </div>
+  </section>
   <p class="foot">This tool reads only the text you paste, not the whole page, so a result means “possible”, not “proven”. Audits are saved for usage statistics. Please don’t paste personal information.</p>
 </div>
 
@@ -181,11 +210,54 @@ $("run").onclick = async () => {
     const res = await fetch("/audit", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({text: text, category: $("cat").value})});
     if (!res.ok) throw new Error(res.status === 422 ? "The text must be between 3 and 3000 characters." : "The server had a problem (code " + res.status + "). Wait a minute and try again.");
     render(await res.json());
+    loadStats();
   } catch (e) {
     showError(e.message || "Could not reach the server. Check that it is running.");
   }
   $("run").disabled = false; $("run").textContent = "Run AI Audit";
 };
+
+const riskColor = v => v <= 25 ? GREEN : v <= 50 ? AMBER : RED;
+const sevColors = {low: "#4aa3d8", medium: "#e8a317", high: "#ff8a3d", critical: "#e5484d"};
+
+async function loadStats(){
+  try {
+    const res = await fetch("/stats");
+    const d = await res.json();
+    $("s1").textContent = d.audits; $("s2").textContent = d.lines; $("s3").textContent = d.traps;
+
+    const max = d.patterns.length ? d.patterns[0].count : 1;
+    $("pbars").innerHTML = d.patterns.length
+      ? d.patterns.map(p => `<div class="br"><span>${esc(p.name)}</span><div class="tr"><i style="width:${p.count / max * 100}%;background:#2aa7b8"></i></div><b>${p.count}</b></div>`).join("")
+      : '<p class="empty">No audits yet. Run one to see this chart.</p>';
+
+    $("cbars").innerHTML = d.categories.length
+      ? d.categories.map(c => `<div class="br"><span>${esc(c.name)}</span><div class="tr"><i style="width:${c.avg}%;background:${riskColor(c.avg)}"></i></div><b>${c.avg}</b></div>`).join("")
+      : '<p class="empty">No audits yet. Run one to see this chart.</p>';
+
+    const order = ["low", "medium", "high", "critical"];
+    const total = order.reduce((sum, k) => sum + (d.severity[k] || 0), 0);
+    if (total === 0) {
+      $("donut").style.background = "rgba(28,43,54,.08)";
+      $("legend").innerHTML = '<p class="empty">No flagged lines yet.</p>';
+    } else {
+      let start = 0, parts = [], legend = "";
+      order.forEach(k => {
+        const n = d.severity[k] || 0;
+        if (!n) return;
+        const end = start + n / total * 100;
+        parts.push(sevColors[k] + " " + start + "% " + end + "%");
+        legend += `<span style="--c:${sevColors[k]}">${k} ${n}</span>`;
+        start = end;
+      });
+      $("donut").style.background = "conic-gradient(" + parts.join(",") + ")";
+      $("legend").innerHTML = legend;
+    }
+  } catch (e) {
+    $("pbars").innerHTML = '<p class="empty">Trends could not be loaded.</p>';
+  }
+}
+loadStats();
 </script>
 </body>
 </html>
